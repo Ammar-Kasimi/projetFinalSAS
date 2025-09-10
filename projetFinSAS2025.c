@@ -126,10 +126,10 @@ menu:
                 scanf("%d", &Ncap);
                 plane[choice3].capacite = Ncap;
                 break;
-                
+
             case 3:
                 int choice5;
-                statStart:
+            statStart:
                 printf("enter the plane's current status\n");
                 printf("1.if the plane is Disponible\n");
                 printf("2.if the plane is in maintenance\n");
@@ -138,13 +138,13 @@ menu:
                 switch (choice5)
                 {
                 case 1:
-                    strcpy(plane[choice3-1].status, "Disponible");
+                    strcpy(plane[choice3 - 1].status, "Disponible");
                     break;
                 case 2:
-                    strcpy(plane[choice3-1].status, "en maitenance");
+                    strcpy(plane[choice3 - 1].status, "en maitenance");
                     break;
                 case 3:
-                    strcpy(plane[choice3-1].status, "in air");
+                    strcpy(plane[choice3 - 1].status, "in air");
                     break;
                 default:
                     printf("the number you entered is invalid please try again\n");
@@ -160,13 +160,55 @@ menu:
             break;
         case 3:
 
-            break;
-        case 4:
             listAvion();
 
             break;
-        case 5:
+        case 4:
+            int ID;
+            listAvion();
+            printf("enter the plane's id to modify its data\n");
+            scanf("%d", &ID);
+            for (int i = ID; i < count - 1; i++)
+            {
+                plane[-1] = plane[i];
+            }
 
+            break;
+        case 5:
+            int choice6;
+            printf("do you want to use id or model name?\n");
+            printf("1.search by id\n");
+            printf("2.search by model name\n");
+            scanf("%d",&choice6);
+            switch (choice6)
+            {
+            case 1:
+            int ID2;
+               printf("enter the plane's id\n");
+               scanf("%d",&ID2);
+               printf("%s | id:%d | capaciaty:%d | status:%s\n", plane[ID2-1].model, plane[ID2-1].id, plane[ID2-1].capacite, plane[ID2-1].status);
+                break;
+            case 2:
+                char Mname[60];
+               printf("enter plane's model name\n");
+               goal:
+                scanf(" %[^\n]",Mname);
+                for (int i = 0; i < count; i++)
+                {
+                  if(strcmp(plane[i].model,Mname)==0)
+                {
+                    printf("%s | id:%d | capaciaty:%d | status:%s\n", plane[i].model, plane[i].id, plane[i].capacite, plane[i].status);
+                    break;
+                }
+                   printf("there is no plane with that model name please try again\n ");
+                goto goal;
+                }
+                
+                break;
+            default:
+           
+                break;
+            }
             break;
         case 6:
 
