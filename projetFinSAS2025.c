@@ -8,13 +8,21 @@ int choice;
 int dis = 0;
 int maint = 0;
 int air = 0;
+
+typedef struct
+{
+    int jour;
+    int month;
+    int year;
+} DATE;
+
 typedef struct
 {
     int id;
     char model[60];
     int capacite;
     char status[60];
-
+    DATE date;
 } avion;
 
 typedef struct
@@ -65,6 +73,19 @@ addStart:
         goto addStart;
         break;
     }
+    printf("please enter the date of entrance of this plane\n");
+datestart:
+    printf("enter the day\n");
+    scanf("%d", &port.plane[a].date.jour);
+    printf("enter the month\n");
+    scanf("%d", &port.plane[a].date.month);
+    printf("enter the year\n");
+    scanf("%d", &port.plane[a].date.year);
+    if (port.plane[a].date.jour <= 0 || port.plane[a].date.jour > 31 || port.plane[a].date.month <= 0 || port.plane[a].date.month > 12 || port.plane[a].date.year < 1900 || port.plane[a].date.year > 2025)
+    {
+        printf("the date you entered is invalid,please try again\n");
+        goto datestart;
+    }
 
     return port.plane[a];
 }
@@ -78,6 +99,7 @@ void listAvion()
     for (int i = 0; i < count; i++)
     {
         printf("%s | id:%d | capaciaty:%d | status:%s\n", port.plane[i].model, port.plane[i].id, port.plane[i].capacite, port.plane[i].status);
+        printf("Date d'entree:%d/%d/%d\n", port.plane[i].date.jour, port.plane[i].date.month, port.plane[i].date.year);
     }
 }
 float coefParc(airport port)
@@ -125,7 +147,7 @@ int main()
     printf("welcome to the programme please choose wich menu do you wanna access\n");
 mainStart:
     printf("1.gestion d'airoport\n");
-    printf("2.statistiaues");
+    printf("2.statistiaues\n");
 menu:
     scanf("%d", &choice);
     switch (choice)
@@ -142,8 +164,9 @@ menu:
         printf("4.afficher la liste des avions\n");
         printf("5.rechercher un avion\n");
         printf("6.trier les avions\n");
-        printf("9.set airport name\n");
+        printf("7.set airport name\n");
         printf("8.afficher info de l'airoport\n");
+        printf("9.go back to main menu\n");
         scanf("%d", &choice);
 
         switch (choice)
@@ -172,6 +195,7 @@ menu:
             printf("1.le model de l'avion\n ");
             printf("2.la capacite de l'avion\n");
             printf("3.le statut de l'avion\n");
+            printf("4.la date d'entree \n");
             scanf("%d", &choice1);
             switch (choice1)
             {
@@ -217,6 +241,21 @@ menu:
                     printf("the number you entered is invalid please try again\n");
                     goto statStart;
                     break;
+                }
+                break;
+            case 4:
+                printf("please enter the date of entrance of this plane\n");
+            datestart2:
+                printf("enter the day\n");
+                scanf("%d", &port.plane[choice2 - 1].date.jour);
+                printf("enter the month\n");
+                scanf("%d", &port.plane[choice2 - 1].date.month);
+                printf("enter the year\n");
+                scanf("%d", &port.plane[choice2 - 1].date.year);
+                if (port.plane[choice2 - 1].date.jour <= 0 || port.plane[choice2 - 1].date.jour > 31 || port.plane[choice2 - 1].date.month <= 0 || port.plane[choice2 - 1].date.month > 12 || port.plane[choice2 - 1].date.year < 1900 || port.plane[choice2 - 1].date.year > 2025)
+                {
+                    printf("the date you entered is invalid,please try again\n");
+                    goto datestart2;
                 }
                 break;
             default:
@@ -343,6 +382,8 @@ menu:
             printf("here is the list of available planes\n");
             listAvion();
             break;
+        case 9:
+            goto mainStart;
         default:
 
             break;
@@ -355,12 +396,13 @@ menu:
         }
         break;
     case 2:
-        statstart:
+    statstart:
         printf("choose one of the options\n");
         printf("1.afficher nombre total d'avions\n");
         printf("2.afficher coefficient d'occupation d'aeroport \n");
         printf("3.afficher les status total des avions\n");
         printf("4.afficher la capacite total des avions\n");
+        printf("5.go back to main menu\n");
         scanf("%d", &choice);
         switch (choice)
         {
@@ -379,8 +421,11 @@ menu:
         case 4:
             captotal(port);
             break;
+        case 5:
+            goto mainStart;
+            break;
         default:
-             printf("the character you pressed is invalide,please try again\n");
+            printf("the character you pressed is invalide,please try again\n");
             goto statStart;
             break;
         }
