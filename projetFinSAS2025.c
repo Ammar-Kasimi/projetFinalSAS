@@ -116,6 +116,8 @@ void clasStatus()
         }
     }
 }
+int captotal();
+
 int main()
 {
 
@@ -353,8 +355,12 @@ menu:
         }
         break;
     case 2:
+        statstart:
         printf("choose one of the options\n");
-        printf("");
+        printf("1.afficher nombre total d'avions\n");
+        printf("2.afficher coefficient d'occupation d'aeroport \n");
+        printf("3.afficher les status total des avions\n");
+        printf("4.afficher la capacite total des avions\n");
         scanf("%d", &choice);
         switch (choice)
         {
@@ -370,7 +376,12 @@ menu:
         case 3:
             clasStatus();
             break;
+        case 4:
+            captotal(port);
+            break;
         default:
+             printf("the character you pressed is invalide,please try again\n");
+            goto statStart;
             break;
         }
         break;
@@ -387,4 +398,13 @@ menu:
     {
         goto menuStart;
     }
+}
+int captotal(airport d)
+{
+    int sum = 0;
+    for (int i = 0; i < count; i++)
+    {
+        sum += d.plane[i].capacite;
+    }
+    return sum;
 }
