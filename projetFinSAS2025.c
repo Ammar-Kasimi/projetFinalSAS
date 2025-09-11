@@ -5,6 +5,9 @@
 int count = 0;
 int count2 = 0;
 int choice;
+int dis = 0;
+int maint = 0;
+int air = 0;
 typedef struct
 {
     int id;
@@ -68,6 +71,7 @@ addStart:
 avion modAvion()
 {
 }
+void clasStatus();
 
 void listAvion()
 {
@@ -78,21 +82,43 @@ void listAvion()
 }
 float coefParc(airport port)
 {
-    int count3=0;
+    int count3 = 0;
     for (int i = 0; i < count; i++)
     {
-     if(strcmp(port.plane[i].status,"Disonible"))
-     {
-        count3++;
-     }
+        if (strcmp(port.plane[i].status, "Disonible"))
+        {
+            count3++;
+        }
     }
-    return count3/count*100;
+    return count3 / count * 100;
+}
+void clasStatus()
+{
+    {
+        for (int i = 0; i < count; i++)
+        {
+            if (strcmp(port.plane[i].model, "Disponible") == 0)
+            {
+                dis++;
+            }
+            if (strcmp(port.plane[i].model, "en maitenance") == 0)
+            {
+                maint++;
+            }
+            if (strcmp(port.plane[i].model, "in air") == 0)
+            {
+                air++;
+            }
+            printf("il ya %d avions disponibles ,%d en maintenace,%d en vol\n", dis, maint, air);
+            air = 0;
+            maint = 0;
+            dis = 0;
+        }
+    }
 }
 int main()
 {
-    int dis=0;
-    int main=0;
-    int air=0;
+
     // int choice1;
     printf("welcome to the programme please choose wich menu do you wanna access\n");
 mainStart:
@@ -175,15 +201,15 @@ menu:
                 {
                 case 1:
                     strcpy(port.plane[choice2 - 1].status, "Disponible");
-                   
+
                     break;
                 case 2:
                     strcpy(port.plane[choice2 - 1].status, "en maitenance");
-                   
+
                     break;
                 case 3:
                     strcpy(port.plane[choice2 - 1].status, "in air");
-                
+
                     break;
                 default:
                     printf("the number you entered is invalid please try again\n");
@@ -304,14 +330,14 @@ menu:
         case 7:
             char airname[50];
             printf("please enter the airport's name\n");
-            scanf(" %[^\n]",airname);
-            strcpy(port.name,airname);
+            scanf(" %[^\n]", airname);
+            strcpy(port.name, airname);
             printf("the airport name has been rigistered\n");
             break;
         case 8:
-            printf("=========%s=========\n",port.name);
+            printf("=========%s=========\n", port.name);
             port.nba = count;
-            printf("total available planes:%d\n",port.nba);
+            printf("total available planes:%d\n", port.nba);
             printf("here is the list of available planes\n");
             listAvion();
             break;
@@ -333,33 +359,16 @@ menu:
         switch (choice)
         {
         case 1:
-        port.nba=count;
-        printf("there are %d planes in total\n",port.nba);
+            port.nba = count;
+            printf("there are %d planes in total\n", port.nba);
 
             break;
         case 2:
-            float result=coefParc(port);
-            printf("le coefficient d'occupation est :%.2f\n",result);
+            float result = coefParc(port);
+            printf("le coefficient d'occupation est :%.2f\n", result);
             break;
         case 3:
-
-            for (int i = 0; i < count; i++)
-            {
-                if(strcmp(port.plane[i].model,"Disponible")==0)
-                {
-                    dis++;
-                }
-                  if(strcmp(port.plane[i].model,"en maitenance")==0)
-                {
-                    main++;
-                }
-                  if(strcmp(port.plane[i].model,"in air")==0)
-                {
-                    air++;
-                }
-                printf("il ya %d avions disponibles ,%d en maintenace,%d en vol\n",dis,main,air);
-            }
-            
+            clasStatus();
             break;
         default:
             break;
