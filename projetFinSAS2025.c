@@ -89,9 +89,7 @@ datestart:
 
     return port.plane[a];
 }
-avion modAvion()
-{
-}
+
 void clasStatus();
 
 void listAvion()
@@ -138,7 +136,7 @@ void clasStatus()
         }
     }
 }
-int captotal();
+int captotal(airport d);
 
 int main()
 {
