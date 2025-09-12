@@ -146,6 +146,7 @@ int main()
 mainStart:
     printf("1.gestion d'airoport\n");
     printf("2.statistiaues\n");
+    printf("3.exit the app\n");
 menu:
     scanf("%d", &choice);
     switch (choice)
@@ -407,16 +408,33 @@ menu:
         case 1:
             port.nba = count;
             printf("there are %d planes in total\n", port.nba);
-
+            printf("if you wish to go back to menu press 1\n");
+            scanf("%d", &choice);
+            if (choice == 1)
+            {
+                goto statStart;
+            }
             break;
         case 2:
             float result = coefParc(port);
             printf("le coefficient d'occupation est :%.2f\n", result);
+            printf("if you wish to go back to menu press 1\n");
+            scanf("%d", &choice);
+            if (choice == 1)
+            {
+                goto statStart;
+            }
             break;
         case 3:
             clasStatus();
             break;
         case 4:
+            printf("if you wish to go back to menu press 1\n");
+            scanf("%d", &choice);
+            if (choice == 1)
+            {
+                goto statStart;
+            }
             captotal(port);
             break;
         case 5:
@@ -429,6 +447,9 @@ menu:
         }
         break;
 
+    case 3:
+        goto end;
+        break;
     default:
         printf("the character you pressed is invalide,please try again\n");
         goto mainStart;
@@ -441,6 +462,7 @@ menu:
     {
         goto menuStart;
     }
+end:
 }
 int captotal(airport d)
 {
