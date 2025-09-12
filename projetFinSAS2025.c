@@ -33,12 +33,7 @@ typedef struct
 } airport;
 airport port;
 
-airport modFlotte()
-{
-}
-airport addport(int a)
-{
-}
+
 avion addAvion(int a)
 {
     char name[50];
@@ -90,7 +85,7 @@ datestart:
     return port.plane[a];
 }
 
-void clasStatus();
+
 
 void listAvion()
 {
@@ -100,40 +95,31 @@ void listAvion()
         printf("Date d'entree:%d/%d/%d\n", port.plane[i].date.jour, port.plane[i].date.month, port.plane[i].date.year);
     }
 }
-float coefParc(airport port)
-{
-    int count3 = 0;
-    for (int i = 0; i < count; i++)
-    {
-        if (strcmp(port.plane[i].status, "Disponible")==0)
-        {
-            count3++;
-        }
-    }
-    return (count3 / count) * 100;
-}
+float coefParc(airport k);
+
 void clasStatus()
 {
     {
         for (int i = 0; i < count; i++)
         {
-            if (strcmp(port.plane[i].model, "Disponible") == 0)
+            if (strcmp(port.plane[i].status, "Disponible") == 0)
             {
                 dis++;
             }
-            if (strcmp(port.plane[i].model, "en maitenance") == 0)
+            if (strcmp(port.plane[i].status, "en maitenance") == 0)
             {
                 maint++;
             }
-            if (strcmp(port.plane[i].model, "in air") == 0)
+            if (strcmp(port.plane[i].status, "in air") == 0)
             {
                 air++;
             }
-            printf("il ya %d avions disponibles ,%d en maintenace,%d en vol\n", dis, maint, air);
+            
+        }
+        printf("il ya %d avions disponibles ,%d en maintenace,%d en vol\n", dis, maint, air);
             air = 0;
             maint = 0;
             dis = 0;
-        }
     }
 }
 int captotal(airport d);
@@ -435,13 +421,15 @@ menu:
             }
             break;
         case 4:
+            int sumT;
+            sumT=captotal(port);
+            printf("la capacite total de la flotte est :%d\n",sumT);
             printf("if you wish to go back to menu press 1\n");
             scanf("%d", &choice);
             if (choice == 1)
             {
                 goto statstart;
             }
-            captotal(port);
             break;
         case 5:
             goto mainStart;
@@ -478,4 +466,16 @@ int captotal(airport d)
         sum += d.plane[i].capacite;
     }
     return sum;
+}
+float coefParc(airport k)
+{
+    int count3 = 0;
+    for (int i = 0; i < count; i++)
+    {
+        if (strcmp(k.plane[i].status, "Disponible")==0)
+        {
+            count3++;
+        }
+    }
+    return (count3 / count) * 100;
 }
