@@ -105,12 +105,12 @@ float coefParc(airport port)
     int count3 = 0;
     for (int i = 0; i < count; i++)
     {
-        if (strcmp(port.plane[i].status, "Disonible"))
+        if (strcmp(port.plane[i].status, "Disponible")==0)
         {
             count3++;
         }
     }
-    return count3 / count * 100;
+    return (count3 / count) * 100;
 }
 void clasStatus()
 {
@@ -427,6 +427,12 @@ menu:
             break;
         case 3:
             clasStatus();
+             printf("if you wish to go back to menu press 1\n");
+            scanf("%d", &choice);
+            if (choice == 1)
+            {
+                goto statstart;
+            }
             break;
         case 4:
             printf("if you wish to go back to menu press 1\n");
