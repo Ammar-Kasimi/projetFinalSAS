@@ -412,7 +412,7 @@ menu:
             scanf("%d", &choice);
             if (choice == 1)
             {
-                goto statStart;
+                goto statstart;
             }
             break;
         case 2:
@@ -422,7 +422,7 @@ menu:
             scanf("%d", &choice);
             if (choice == 1)
             {
-                goto statStart;
+                goto statstart;
             }
             break;
         case 3:
@@ -433,7 +433,7 @@ menu:
             scanf("%d", &choice);
             if (choice == 1)
             {
-                goto statStart;
+                goto statstart;
             }
             captotal(port);
             break;
@@ -442,7 +442,7 @@ menu:
             break;
         default:
             printf("the character you pressed is invalide,please try again\n");
-            goto statStart;
+            goto statstart;
             break;
         }
         break;
